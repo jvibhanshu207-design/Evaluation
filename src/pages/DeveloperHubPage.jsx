@@ -18,26 +18,26 @@ import {
 import { ENV } from '../config/env';
 import { fetchWithRetry } from '../services/apiClient';
 import { useDebounce } from '../hooks/useDebounce';
-import { useToast } from '../context/ToastContext';
+import { useToast } from   '../context/ToastContext';
 import './PortalShared.css';
 
 const FALLBACK_GITHUB = {
   profile: {
-    login: 'gaearon',
-    name: 'Dan Abramov',
-    avatar_url: 'https://avatars.githubusercontent.com/u/810438?v=4',
+    login:  'gaearon',
+    name:  'Dan Abramov',
+    avatar_url:  'https://avatars.githubusercontent.com/u/810438?v=4',
     bio: 'Working on React, JavaScript tooling, and developer education.',
     location: 'London, UK',
     followers: 86500,
-    following: 172,
-    public_repos: 268,
+    following: 172, 
+    public_repos: 268, 
     html_url: 'https://github.com/gaearon'
   },
   repos: [
-    { id: 1, name: 'overreacted.io', description: 'Personal blog built with React and Next.js', stargazers_count: 7400, forks_count: 1450, language: 'JavaScript', updated_at: '2026-09-12T10:00:00Z', html_url: 'https://github.com/gaearon/overreacted.io' },
-    { id: 2, name: 'whatthefuck.is', description: 'An opinionated glossary of computer science concepts', stargazers_count: 6800, forks_count: 340, language: 'TypeScript', updated_at: '2026-08-22T10:00:00Z', html_url: 'https://github.com/gaearon/whatthefuck.is' },
-    { id: 3, name: 'react-hot-loader', description: 'Tweak React components in real time', stargazers_count: 12100, forks_count: 1520, language: 'JavaScript', updated_at: '2026-05-01T10:00:00Z', html_url: 'https://github.com/gaearon/react-hot-loader' },
-    { id: 4, name: 'redux-devtools', description: 'DevTools for Redux with hot reloading & time travel', stargazers_count: 13800, forks_count: 1120, language: 'TypeScript', updated_at: '2026-06-15T10:00:00Z', html_url: 'https://github.com/reduxjs/redux-devtools' }
+    { id: 1, name:  'overreacted.io', description: 'Personal blog built with React and Next.js', stargazers_count: 7400, forks_count: 1450, language: 'JavaScript', updated_at: '2026-09-12T10:00:00Z', html_url: 'https://github.com/gaearon/overreacted.io' },
+    { id: 2, name:  'whatthefuck.is', description: 'An opinionated glossary of computer science concepts', stargazers_count: 6800, forks_count: 340, language: 'TypeScript', updated_at: '2026-08-22T10:00:00Z', html_url: 'https://github.com/gaearon/whatthefuck.is' },
+    { id: 3, name:  'react-hot-loader', description: 'Tweak React components in real time', stargazers_count: 12100, forks_count: 1520, language: 'JavaScript', updated_at: '2026-05-01T10:00:00Z', html_url: 'https://github.com/gaearon/react-hot-loader' },
+    { id: 4, name:  'redux-devtools', description: 'DevTools for Redux with hot reloading & time travel', stargazers_count: 13800, forks_count: 1120, language: 'TypeScript', updated_at: '2026-06-15T10:00:00Z', html_url: 'https://github.com/reduxjs/redux-devtools' }
   ]
 };
 
@@ -78,24 +78,24 @@ export default function DeveloperHubPage() {
           fetchWithRetry(`${ENV.GITHUB_API_URL}/users/${encodeURIComponent(username)}`),
           fetchWithRetry(`${ENV.GITHUB_API_URL}/users/${encodeURIComponent(username)}/repos?per_page=24&sort=updated`)
         ]);
-        setGhProfile(profile);
+        setGhProfile(profile);   
         setGhRepos(Array.isArray(repos) ? repos : []);
         setRepoVisible(4);
       } catch (err) {
         setGhError(err.message || 'Failed to fetch GitHub profile.');
-        showToast({
+        showToast({ 
           title: 'GitHub API Notice',
           message: err.message,
-          type: 'error'
+          type: 'error' 
         });
       } finally {
-        setGhLoading(false);
+        setGhLoading(false); 
       }
     },
     [showToast]
   );
 
-  useEffect(() => {
+  useEffect(() => { 
     if (activeTab === 'github' && debouncedGhUser) {
       loadGitHubProfile(debouncedGhUser);
     }
