@@ -9,7 +9,7 @@ import '../PortalShared.css';
 export default function TeacherAttendancePage() {
   const { user } = useAuth();
   const { courses } = useCourses();
-  const {
+  const {           
     students,
     attendance,
     qrCodes,
@@ -220,3 +220,4 @@ export default function TeacherAttendancePage() {
     </div>
   );
 }
+// m

@@ -23,7 +23,7 @@ export default function TeacherQuizzesPage() {
       correctAnswer: 0,
       explanation: ''
     }
-  ]);
+  ]);              
 
   const addQuestionDraft = () => {
     setQuestions((prev) => [
@@ -230,7 +230,7 @@ export default function TeacherQuizzesPage() {
                   <label style={{ fontSize: '0.76rem' }}>Correct Option:</label>
                   <select
                     className="portal-select"
-                    style={{ width: '140px', padding: '6px 10px' }}
+                    style={{ width: '141px', padding: '6px 10px' }}
                     value={q.correctAnswer}
                     onChange={(e) => updateQuestionField(qIdx, 'correctAnswer', Number(e.target.value))}
                   >
@@ -245,12 +245,12 @@ export default function TeacherQuizzesPage() {
           </div>
 
           <div className="portal-field full" style={{ flexDirection: 'row', justifyContent: 'space-between', gap: '10px' }}>
-            <button type="button" onClick={addQuestionDraft} className="glass-btn">
+            <button type="button" onClick={addQuestionDraft}  className="glass-btn">
               <Plus size={15} />
               <span>Add Question</span>
             </button>
             <div style={{ display: 'flex', gap: '10px' }}>
-              <button type="button" onClick={() => setCreateOpen(false)} className="glass-btn">Cancel</button>
+              <button type="button" onClick={() => setCreateOpen(false)} className="glass-btn"  >Cancel</button>
               <button type="submit" className="gradient-border-btn">Publish Quiz</button>
             </div>
           </div>

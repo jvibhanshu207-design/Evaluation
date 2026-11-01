@@ -214,7 +214,7 @@ export default function TeacherDashboardPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {activities.slice(0, 4).map((act) => (
               <div key={act.id} style={{ padding: '10px 12px', borderRadius: '10px', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--card-border)' }}>
-                <div style={{ fontSize: '0.84rem', fontWeight: 600 }}>{act.action}</div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{act.action}</div>
                 <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                   {act.actor} • {act.time}
                 </div>
