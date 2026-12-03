@@ -9,7 +9,7 @@ export const DEMO_ANALYTICS = {
   streakDays: 7,
   weeklyActivity: [
     { day: "Mon", hours: 3.5, lessons: 3, date: "Sep 29" },
-    { day: "Tueday", hours: 4.2, lessons: 4, date: "Sep 30" },
+    { day: "Tue", hours: 4.2, lessons: 4, date: "Sep 30" },
     { day: "Wed", hours: 2.8, lessons: 2, date: "Oct 1" },
     { day: "Thu", hours: 5.1, lessons: 5, date: "Oct 2" },
     { day: "Fri", hours: 3.9, lessons: 3, date: "Oct 3" },
