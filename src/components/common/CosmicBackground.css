@@ -1,0 +1,101 @@
+/* Subtle Cosmic Workspace Background for MainLayout */
+.cosmic-workspace-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cosmic-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(167, 139, 250, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(34, 211, 238, 0.1) 1px, transparent 1px);
+  background-size: 48px 48px, 72px 72px;
+  background-position: 0 0, 24px 24px;
+  opacity: 0.45;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 90%);
+}
+
+[data-theme="light"] .cosmic-grid-overlay {
+  background-image:
+    radial-gradient(rgba(124, 58, 237, 0.12) 1px, transparent 1px),
+    radial-gradient(rgba(8, 145, 178, 0.08) 1px, transparent 1px);
+  opacity: 0.55;
+}
+
+.cosmic-aurora-top {
+  position: absolute;
+  top: -18%;
+  left: 14%;
+  width: 620px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, transparent 70%);
+  filter: blur(70px);
+  animation: cosmicFloat 18s ease-in-out infinite alternate;
+}
+
+.cosmic-aurora-bottom {
+  position: absolute;
+  bottom: -16%;
+  right: 10%;
+  width: 640px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.11) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: cosmicFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+.cosmic-orbit-arc {
+  position: absolute;
+  top: 12%;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  border: 1px dashed rgba(167, 139, 250, 0.12);
+  animation: cosmicSpin 90s linear infinite;
+}
+
+.cosmic-orbit-arc::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 6%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan-accent);
+  box-shadow: 0 0 12px var(--cyan-accent);
+  opacity: 0.65;
+}
+
+.cosmic-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes cosmicFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 24px) scale(1.06); }
+}
+
+@keyframes cosmicSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-aurora-top,
+  .cosmic-aurora-bottom,
+  .cosmic-orbit-arc {
+    animation: none !important;
+  }
+}

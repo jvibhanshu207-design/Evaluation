@@ -26,8 +26,10 @@ import {
   X,
   Star,
   CheckCircle2,
-  ArrowRight
+  ArrowRight,
+  ArrowLeftRight
 } from 'lucide-react';
+import { getHomeRouteForRole } from '../auth/ProtectedRoute';
 import './Navbar.css';
 
 export default function Navbar({ onOpenCommandPalette, onToggleMobileSidebar, onReplayIntro, isMobileSidebarOpen }) {
@@ -112,8 +114,19 @@ export default function Navbar({ onOpenCommandPalette, onToggleMobileSidebar, on
     }
   };
 
+  const role = user?.role || 'student';
+  const homeRoute = getHomeRouteForRole(role);
+  const profileRoute = role === 'admin' ? '/admin/profile' : role === 'teacher' ? '/teacher/profile' : '/profile';
+
   const handleSelectCourse = (course) => {
-    const destination = isEnrolled(course.id) ? `/learn/${course.id}` : `/courses/${course.id}`;
+    const destination =
+      role === 'admin'
+        ? '/admin/courses'
+        : role === 'teacher'
+        ? '/teacher/courses'
+        : isEnrolled(course.id)
+        ? `/learn/${course.id}`
+        : `/courses/${course.id}`;
     navigate(destination);
     setSearchQuery('');
     setIsSearchFocused(false);
@@ -216,9 +229,9 @@ export default function Navbar({ onOpenCommandPalette, onToggleMobileSidebar, on
         </button>
 
         <div className="navbar-brand-wrapper">
-          <Logo size="sm" to="/dashboard" />
+          <Logo size="sm" to={homeRoute} />
           <span className="navbar-version-pill">
-            v2.6
+            {role.toUpperCase()}
           </span>
         </div>
       </div>
@@ -506,12 +519,21 @@ export default function Navbar({ onOpenCommandPalette, onToggleMobileSidebar, on
               </div>
 
               <Link
-                to="/profile"
+                to={profileRoute}
                 onClick={() => setIsUserMenuOpen(false)}
                 className="navbar-menu-item"
               >
                 <User size={15} />
                 <span>{t('profile', 'My Profile')}</span>
+              </Link>
+
+              <Link
+                to="/login"
+                onClick={() => setIsUserMenuOpen(false)}
+                className="navbar-menu-item"
+              >
+                <ArrowLeftRight size={15} />
+                <span>Switch Portal</span>
               </Link>
 
               {onReplayIntro && (
@@ -531,7 +553,7 @@ export default function Navbar({ onOpenCommandPalette, onToggleMobileSidebar, on
                 onClick={() => {
                   setIsUserMenuOpen(false);
                   logout();
-                  navigate('/login');
+                  navigate('/');
                 }}
                 className="navbar-menu-item danger"
               >

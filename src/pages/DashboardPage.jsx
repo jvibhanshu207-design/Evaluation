@@ -11,16 +11,17 @@ import {
   CalendarCheck,
   Play,
   Timer,
-  Brain
+  Brain,
+  QrCode,
+  Activity,
+  Sparkles
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCourses } from '../context/CourseContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useLms } from '../context/LmsContext';
 import { DEMO_ANALYTICS } from '../data/demoAnalytics';
-import { DEMO_ASSIGNMENTS } from '../data/demoAssignments';
-import { DEMO_QUIZZES } from '../data/demoQuizzes';
 import { DEMO_PLANNER_TASKS } from '../data/demoPlanner';
-import { getStoredData, STORAGE_KEYS } from '../utils/storage';
 import StatCard from '../components/common/StatCard';
 import ProgressBar from '../components/common/ProgressBar';
 import './DashboardPage.css';
@@ -29,6 +30,7 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const { courses, getCourseStats, isEnrolled } = useCourses();
   const { t } = useLanguage();
+  const { assignments: storedAssignments, quizzes: storedQuizzes, activities, attendance } = useLms();
   const navigate = useNavigate();
 
   const [quoteIdx, setQuoteIdx] = useState(0);
@@ -57,14 +59,16 @@ export default function DashboardPage() {
     return { overallPercentage: pct, totalLessons: total, completedLessons: completed };
   }, [continueCourses]);
 
-  // Stored assignments & quizzes
-  const storedAssignments = useMemo(() => {
-    return getStoredData(STORAGE_KEYS.ASSIGNMENTS, DEMO_ASSIGNMENTS);
-  }, []);
+  const recommendedCourses = useMemo(() => {
+    return courses.filter((c) => !isEnrolled(c.id)).slice(0, 3);
+  }, [courses, isEnrolled]);
 
-  const storedQuizzes = useMemo(() => {
-    return getStoredData(STORAGE_KEYS.QUIZZES, DEMO_QUIZZES);
-  }, []);
+  const studentAttendanceRate = useMemo(() => {
+    const mine = attendance.filter((a) => a.studentId === user?.id || a.studentName === user?.name);
+    if (mine.length === 0) return 100;
+    const pres = mine.filter((a) => a.status === 'Present').length;
+    return Math.round((pres / mine.length) * 100);
+  }, [attendance, user]);
 
   const pendingAssignmentsCount = useMemo(() => {
     return Array.isArray(storedAssignments)
@@ -475,6 +479,78 @@ export default function DashboardPage() {
                 >
                   {t.priority}
                 </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Recommended Courses, QR Attendance & Recent Activities */}
+      <div className="dashboard-bottom-grid">
+        {/* Course Recommendations + QR Check-in */}
+        <div className="glass-panel dashboard-panel-card">
+          <div className="dashboard-panel-header">
+            <div className="dashboard-panel-title-wrap">
+              <Sparkles size={18} color="var(--cyan-accent)" />
+              <h3 className="dashboard-panel-title">Recommended Next Courses</h3>
+            </div>
+            <Link to="/attendance" className="glass-btn" style={{ padding: '5px 12px', fontSize: '0.76rem' }}>
+              <QrCode size={14} color="var(--cyan-accent)" />
+              <span>QR Check-In ({studentAttendanceRate}%)</span>
+            </Link>
+          </div>
+
+          <div className="dashboard-list">
+            {recommendedCourses.length === 0 ? (
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem' }}>
+                You are enrolled in all available catalog courses!
+              </p>
+            ) : (
+              recommendedCourses.map((rc) => (
+                <div key={rc.id} className="dashboard-list-item">
+                  <div>
+                    <div className="dashboard-item-title">{rc.title}</div>
+                    <div className="dashboard-item-meta">
+                      {rc.category} • {rc.duration} • {rc.rating}★
+                    </div>
+                  </div>
+                  <Link
+                    to={`/courses/${rc.id}`}
+                    className="gradient-border-btn"
+                    style={{ padding: '6px 12px', fontSize: '0.76rem' }}
+                  >
+                    <span>Explore</span>
+                    <ArrowRight size={13} />
+                  </Link>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+
+        {/* Recent Activities */}
+        <div className="glass-panel dashboard-panel-card">
+          <div className="dashboard-panel-header">
+            <div className="dashboard-panel-title-wrap">
+              <Activity size={18} color="var(--emerald-accent)" />
+              <h3 className="dashboard-panel-title">Recent Platform Activity</h3>
+            </div>
+            <Link to="/attendance" className="dashboard-panel-link">
+              Attendance →
+            </Link>
+          </div>
+
+          <div className="dashboard-list">
+            {activities.slice(0, 4).map((act) => (
+              <div key={act.id} className="dashboard-list-item">
+                <div>
+                  <div className="dashboard-item-title" style={{ fontSize: '0.86rem' }}>
+                    {act.action}
+                  </div>
+                  <div className="dashboard-item-meta">
+                    {act.actor} ({act.role}) • {act.time}
+                  </div>
+                </div>
               </div>
             ))}
           </div>

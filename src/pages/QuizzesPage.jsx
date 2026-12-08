@@ -1,35 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { HelpCircle, Timer, ArrowRight, Star } from 'lucide-react';
-import { DEMO_QUIZZES } from '../data/demoQuizzes';
-import { STORAGE_KEYS, getStoredData, setStoredData } from '../utils/storage';
+import { useAuth } from '../context/AuthContext';
+import { useLms } from '../context/LmsContext';
 import QuizModal from '../components/quizzes/QuizModal';
 import './QuizzesPage.css';
 
 export default function QuizzesPage() {
-  const [quizzes, setQuizzes] = useState(() =>
-    getStoredData(STORAGE_KEYS.QUIZZES, DEMO_QUIZZES)
-  );
+  const { user } = useAuth();
+  const { quizzes, recordQuizAttempt } = useLms();
   const [activeQuiz, setActiveQuiz] = useState(null);
 
-  useEffect(() => {
-    setStoredData(STORAGE_KEYS.QUIZZES, quizzes);
-  }, [quizzes]);
-
   const handleQuizFinished = (quizId, scorePct) => {
-    setQuizzes((prev) =>
-      prev.map((q) => {
-        if (q.id === quizId) {
-          const currentBest = q.bestScore || 0;
-          return {
-            ...q,
-            completed: true,
-            bestScore: Math.max(currentBest, scorePct),
-            lastAttemptScore: scorePct
-          };
-        }
-        return q;
-      })
-    );
+    recordQuizAttempt(quizId, scorePct, user);
   };
 
   return (

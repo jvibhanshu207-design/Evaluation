@@ -1,25 +1,18 @@
 import React, { useState } from 'react';
 import {
-  User,
-  Mail,
-  GraduationCap,
-  Calendar,
   Award,
-  Flame,
   CheckCircle2,
   Edit2,
   Save,
-  Clock,
-  BookOpen,
   ShieldCheck,
-  Printer
+  Receipt,
+  ExternalLink
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCourses } from '../context/CourseContext';
 import CertificateModal from '../components/certificate/CertificateModal';
 import { sound } from '../utils/sound';
 import { usePayment } from '../context/PaymentContext';
-import { Receipt, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function ProfilePage() {
@@ -136,7 +129,7 @@ export default function ProfilePage() {
             </div>
 
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', marginBottom: '8px' }}>
-              {user?.branch} • {user?.semester}
+              {user?.roleTitle || 'Scholar'} • {user?.department || user?.branch} • {user?.semester || 'Active'}
             </p>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '0.86rem', maxWidth: '520px', lineHeight: '1.5' }}>
@@ -178,7 +171,7 @@ export default function ProfilePage() {
       {isEditing && (
         <div className="glass-panel" style={{ padding: '28px' }}>
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '20px' }}>
-            Edit Student Details
+            Edit {user?.role === 'admin' ? 'Administrator' : user?.role === 'teacher' ? 'Faculty' : 'Student'} Details
           </h3>
           <form onSubmit={handleSaveProfile} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>

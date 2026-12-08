@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, Mail, Lock, ArrowRight } from 'lucide-react';
+import { User, Mail, Lock, ArrowRight, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { sound } from '../utils/sound';
 import Logo from '../components/common/Logo';
+import OrbitalSpaceBackground from '../components/common/OrbitalSpaceBackground';
 
 export default function SignupPage() {
   const [name, setName] = useState('');
@@ -11,13 +12,24 @@ export default function SignupPage() {
   const [password, setPassword] = useState('');
   const [branch, setBranch] = useState('Computer Science & Engineering');
   const [semester, setSemester] = useState('1st Semester');
+  const [errorMsg, setErrorMsg] = useState('');
   const { signup, loginAsDemo } = useAuth();
   const navigate = useNavigate();
 
   const handleSignup = (e) => {
     e.preventDefault();
+    setErrorMsg('');
+    if (password.length < 6) {
+      setErrorMsg('Password must be at least 6 characters.');
+      return;
+    }
     sound.playClick();
-    signup({ name, email, branch, semester });
+    const res = signup({ name, email, password, branch, semester });
+    if (!res.success) {
+      setErrorMsg(res.error);
+      return;
+    }
+    sound.playSuccess();
     navigate('/dashboard');
   };
 
@@ -40,20 +52,7 @@ export default function SignupPage() {
         overflow: 'hidden'
       }}
     >
-      {/* Background Glow */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '15%',
-          left: '25%',
-          width: '500px',
-          height: '500px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, transparent 70%)',
-          filter: 'blur(60px)',
-          pointerEvents: 'none'
-        }}
-      />
+      <OrbitalSpaceBackground isPaused={false} />
 
       <div
         className="glass-panel animate-modal-pop"
@@ -64,10 +63,10 @@ export default function SignupPage() {
           backgroundColor: 'var(--bg-glass)',
           border: '1px solid rgba(255, 255, 255, 0.14)',
           position: 'relative',
-          zIndex: 1
+          zIndex: 2
         }}
       >
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
             <Logo size="lg" to="/" />
           </div>
@@ -79,6 +78,27 @@ export default function SignupPage() {
             Create your personalized academic student profile
           </p>
         </div>
+
+        {errorMsg && (
+          <div
+            role="alert"
+            style={{
+              marginBottom: '16px',
+              padding: '10px 14px',
+              borderRadius: '10px',
+              background: 'rgba(244, 63, 94, 0.14)',
+              border: '1px solid rgba(244, 63, 94, 0.35)',
+              color: 'var(--rose-accent)',
+              fontSize: '0.84rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
+            <AlertCircle size={16} />
+            <span>{errorMsg}</span>
+          </div>
+        )}
 
         <form onSubmit={handleSignup} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>

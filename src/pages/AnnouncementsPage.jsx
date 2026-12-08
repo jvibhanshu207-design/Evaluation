@@ -1,34 +1,35 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Bell, CheckCheck, Calendar, User, Search } from 'lucide-react';
-import { DEMO_ANNOUNCEMENTS } from '../data/demoAnnouncements';
-import { STORAGE_KEYS, getStoredData, setStoredData } from '../utils/storage';
+import { useLms } from '../context/LmsContext';
 import { sound } from '../utils/sound';
 import './AnnouncementsPage.css';
 
 export default function AnnouncementsPage() {
-  const [announcements, setAnnouncements] = useState(() =>
-    getStoredData(STORAGE_KEYS.ANNOUNCEMENTS, DEMO_ANNOUNCEMENTS)
+  const { announcements } = useLms();
+  const [readIds, setReadIds] = useState(() =>
+    announcements.filter((a) => a.read).map((a) => a.id)
   );
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('All'); // 'All' | 'Urgent' | 'Unread'
 
-  useEffect(() => {
-    setStoredData(STORAGE_KEYS.ANNOUNCEMENTS, announcements);
-  }, [announcements]);
-
   const toggleReadStatus = (id) => {
     sound.playClick();
-    setAnnouncements((prev) =>
-      prev.map((a) => (a.id === id ? { ...a, read: !a.read } : a))
+    setReadIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
   const markAllRead = () => {
     sound.playClick();
-    setAnnouncements((prev) => prev.map((a) => ({ ...a, read: true })));
+    setReadIds(announcements.map((a) => a.id));
   };
 
-  const filteredAnnouncements = announcements.filter((a) => {
+  const announcementsWithState = announcements.map((a) => ({
+    ...a,
+    read: readIds.includes(a.id)
+  }));
+
+  const filteredAnnouncements = announcementsWithState.filter((a) => {
     const matchesFilter =
       selectedFilter === 'All' ||
       (selectedFilter === 'Urgent' && a.priority === 'Urgent') ||

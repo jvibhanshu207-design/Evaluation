@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, BookOpen, CheckSquare, HelpCircle, FileText, Bell, Award, Calendar, Compass, ArrowRight } from 'lucide-react';
+import { Search, BookOpen, CheckSquare, HelpCircle, FileText, Bell, Award, Calendar, Compass, ArrowRight, QrCode, ShieldCheck, Users } from 'lucide-react';
 import { useCourses } from '../../context/CourseContext';
+import { useAuth } from '../../context/AuthContext';
 import { DEMO_ASSIGNMENTS } from '../../data/demoAssignments';
 import { DEMO_QUIZZES } from '../../data/demoQuizzes';
 import { DEMO_NOTES } from '../../data/demoNotes';
@@ -13,6 +14,8 @@ export default function CommandPalette({ isOpen, onClose }) {
   const inputRef = useRef(null);
   const navigate = useNavigate();
   const { courses } = useCourses();
+  const { user } = useAuth();
+  const role = user?.role || 'student';
 
   useEffect(() => {
     if (isOpen) {
@@ -22,22 +25,50 @@ export default function CommandPalette({ isOpen, onClose }) {
     }
   }, [isOpen]);
 
+  const rolePages =
+    role === 'admin'
+      ? [
+          { id: 'a-dash', type: 'page', title: 'Admin Dashboard', subtitle: 'Platform overview & metrics', icon: ShieldCheck, link: '/admin' },
+          { id: 'a-stu', type: 'page', title: 'Student Management', subtitle: 'Add, edit, view, delete students', icon: Users, link: '/admin/students' },
+          { id: 'a-tch', type: 'page', title: 'Teacher Management', subtitle: 'Faculty roster & assignments', icon: Users, link: '/admin/teachers' },
+          { id: 'a-crs', type: 'page', title: 'Course Management', subtitle: 'Catalog & Course Info QRs', icon: BookOpen, link: '/admin/courses' },
+          { id: 'a-enr', type: 'page', title: 'Enrollments', subtitle: 'Enrollment & billing ledger', icon: CheckSquare, link: '/admin/enrollments' },
+          { id: 'a-att', type: 'page', title: 'Attendance Monitor', subtitle: 'Global QR & roll-call audit', icon: Calendar, link: '/admin/attendance' },
+          { id: 'a-rep', type: 'page', title: 'Reports & Analytics', subtitle: 'Charts & CSV export', icon: Compass, link: '/admin/reports' },
+          { id: 'a-qr', type: 'page', title: 'QR Management', subtitle: 'Generate & test QR codes', icon: QrCode, link: '/admin/qr-codes' },
+          { id: 'a-ann', type: 'page', title: 'Announcements', subtitle: 'Broadcast notices', icon: Bell, link: '/admin/announcements' },
+          { id: 'a-set', type: 'page', title: 'Platform Settings', subtitle: 'System governance & demo reset', icon: ShieldCheck, link: '/admin/settings' }
+        ]
+      : role === 'teacher'
+      ? [
+          { id: 't-dash', type: 'page', title: 'Teacher Dashboard', subtitle: 'Instructor overview & queue', icon: Compass, link: '/teacher' },
+          { id: 't-crs', type: 'page', title: 'Manage Courses & Materials', subtitle: 'Add lessons & study files', icon: BookOpen, link: '/teacher/courses' },
+          { id: 't-asg', type: 'page', title: 'Assignments & Grading', subtitle: 'Review & grade submissions', icon: CheckSquare, link: '/teacher/assignments' },
+          { id: 't-quiz', type: 'page', title: 'Quizzes & Scores', subtitle: 'Create quizzes & view results', icon: HelpCircle, link: '/teacher/quizzes' },
+          { id: 't-stu', type: 'page', title: 'Enrolled Students', subtitle: 'Evaluate student performance', icon: Users, link: '/teacher/students' },
+          { id: 't-att', type: 'page', title: 'Attendance & QR Generator', subtitle: 'Live QR sessions & roll call', icon: QrCode, link: '/teacher/attendance' },
+          { id: 't-ann', type: 'page', title: 'Announcements', subtitle: 'Publish notices', icon: Bell, link: '/teacher/announcements' }
+        ]
+      : [
+          { id: 'p-dash', type: 'page', title: 'Dashboard', subtitle: 'Overview & continue learning', icon: Compass, link: '/dashboard' },
+          { id: 'p-att', type: 'page', title: 'Attendance & QR Check-In', subtitle: 'Scan or enter attendance QR code', icon: QrCode, link: '/attendance' },
+          { id: 'p-cert', type: 'page', title: 'Certificates', subtitle: 'Downloadable verified credentials', icon: Award, link: '/certificates' },
+          { id: 'p-smart', type: 'page', title: 'Smart Learning Hub', subtitle: 'Personalized path, 3D flashcards & adaptive quiz', icon: BookOpen, link: '/smart-learning' },
+          { id: 'p-focus', type: 'page', title: 'Focus Room (Pomodoro)', subtitle: 'Distraction-free study sanctuary & goals', icon: Calendar, link: '/focus-room' },
+          { id: 'p-courses', type: 'page', title: 'Courses Marketplace', subtitle: 'Browse all subjects', icon: BookOpen, link: '/courses' },
+          { id: 'p-my-courses', type: 'page', title: 'My Courses', subtitle: 'Access all enrolled courses & start learning', icon: BookOpen, link: '/my-courses' },
+          { id: 'p-my-learn', type: 'page', title: 'My Learning', subtitle: 'Enrolled courses and progress', icon: BookOpen, link: '/my-learning' },
+          { id: 'p-asg', type: 'page', title: 'Assignments', subtitle: 'Submit homework & view grades', icon: CheckSquare, link: '/assignments' },
+          { id: 'p-quiz', type: 'page', title: 'Quizzes', subtitle: 'Interactive knowledge tests', icon: HelpCircle, link: '/quizzes' },
+          { id: 'p-notes', type: 'page', title: 'Study Notes', subtitle: 'Digital notebook & snippets', icon: FileText, link: '/notes' },
+          { id: 'p-plan', type: 'page', title: 'Study Planner', subtitle: 'Schedule & calendar deadlines', icon: Calendar, link: '/planner' },
+          { id: 'p-achieve', type: 'page', title: 'Achievements & Leaderboard', subtitle: 'Gamification badges, XP & ranking', icon: Award, link: '/achievements' },
+          { id: 'p-ann', type: 'page', title: 'Announcements', subtitle: 'Academic notifications & notices', icon: Bell, link: '/announcements' }
+        ];
+
   // Aggregate searchable items
   const allItems = [
-    // Pages / Quick Actions
-    { id: 'p-dash', type: 'page', title: 'Dashboard', subtitle: 'Overview & continue learning', icon: Compass, link: '/dashboard' },
-    { id: 'p-smart', type: 'page', title: 'Smart Learning Hub', subtitle: 'Personalized path, 3D flashcards, weak topics & adaptive quiz', icon: BookOpen, link: '/smart-learning' },
-    { id: 'p-focus', type: 'page', title: 'Focus Room (Pomodoro)', subtitle: 'Distraction-free study sanctuary & goals', icon: Calendar, link: '/focus-room' },
-    { id: 'p-courses', type: 'page', title: 'Courses Marketplace', subtitle: 'Browse all subjects', icon: BookOpen, link: '/courses' },
-    { id: 'p-my-courses', type: 'page', title: 'My Courses', subtitle: 'Access all enrolled courses & start learning', icon: BookOpen, link: '/my-courses' },
-    { id: 'p-my-learn', type: 'page', title: 'My Learning', subtitle: 'Enrolled courses and progress', icon: BookOpen, link: '/my-learning' },
-    { id: 'p-asg', type: 'page', title: 'Assignments', subtitle: 'Submit homework & view grades', icon: CheckSquare, link: '/assignments' },
-    { id: 'p-quiz', type: 'page', title: 'Quizzes', subtitle: 'Interactive knowledge tests', icon: HelpCircle, link: '/quizzes' },
-    { id: 'p-notes', type: 'page', title: 'Study Notes', subtitle: 'Digital notebook & snippets', icon: FileText, link: '/notes' },
-    { id: 'p-plan', type: 'page', title: 'Study Planner', subtitle: 'Schedule & calendar deadlines', icon: Calendar, link: '/planner' },
-    { id: 'p-achieve', type: 'page', title: 'Achievements & Leaderboard', subtitle: 'Gamification badges, XP & ranking', icon: Award, link: '/achievements' },
-    { id: 'p-ann', type: 'page', title: 'Announcements', subtitle: 'Academic notifications & notices', icon: Bell, link: '/announcements' },
-    { id: 'p-faq', type: 'page', title: 'Frequently Asked Questions (FAQs)', subtitle: 'Knowledge base, courses, study tools, certs & support', icon: HelpCircle, link: '/#faqs' },
+    ...rolePages,
 
     // Courses
     ...courses.map(c => ({

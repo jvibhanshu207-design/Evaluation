@@ -304,6 +304,78 @@ class SoundEngine {
       // safe
     }
   }
+
+  // Gentle ambient cosmic drone for the orbital entry screen (user-controlled)
+  startAmbientSpace() {
+    if (this.muted) return false;
+    try {
+      this.init();
+      if (!this.ctx) return false;
+      if (this.spaceAmbient) return true;
+
+      const now = this.ctx.currentTime;
+      const masterGain = this.ctx.createGain();
+      masterGain.gain.setValueAtTime(0.001, now);
+      masterGain.gain.linearRampToValueAtTime(0.045, now + 1.4);
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(420, now);
+
+      const lfo = this.ctx.createOscillator();
+      const lfoGain = this.ctx.createGain();
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(0.12, now);
+      lfoGain.gain.setValueAtTime(160, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+      lfo.start(now);
+
+      const freqs = [110, 164.81, 220, 277.18]; // Warm A2-E3-A3-C#4 cosmic pad
+      const oscs = freqs.map((f, idx) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        osc.detune.setValueAtTime((idx - 1.5) * 4, now);
+        osc.connect(filter);
+        osc.start(now);
+        return osc;
+      });
+
+      filter.connect(masterGain);
+      masterGain.connect(this.ctx.destination);
+      this.spaceAmbient = { oscs, lfo, masterGain, filter };
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  stopAmbientSpace() {
+    try {
+      if (this.spaceAmbient) {
+        const { oscs, lfo, masterGain } = this.spaceAmbient;
+        oscs.forEach((o) => {
+          try {
+            o.stop();
+            o.disconnect();
+          } catch {
+            // ignore
+          }
+        });
+        try {
+          lfo.stop();
+          lfo.disconnect();
+          masterGain.disconnect();
+        } catch {
+          // ignore
+        }
+        this.spaceAmbient = null;
+      }
+    } catch {
+      // safe
+    }
+  }
 }
 
 export const sound = new SoundEngine();

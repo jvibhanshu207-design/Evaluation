@@ -1,37 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { FileCheck2, Clock, Award, ArrowRight, Search } from 'lucide-react';
-import { DEMO_ASSIGNMENTS } from '../data/demoAssignments';
-import { STORAGE_KEYS, getStoredData, setStoredData } from '../utils/storage';
+import { useLms } from '../context/LmsContext';
 import AssignmentModal from '../components/assignments/AssignmentModal';
 import EmptyState from '../components/common/EmptyState';
 import './AssignmentsPage.css';
 
 export default function AssignmentsPage() {
-  const [assignments, setAssignments] = useState(() =>
-    getStoredData(STORAGE_KEYS.ASSIGNMENTS, DEMO_ASSIGNMENTS)
-  );
+  const { assignments, submitAssignment } = useLms();
   const [activeTab, setActiveTab] = useState('All'); // 'All' | 'Pending' | 'Submitted' | 'Graded'
   const [selectedAssignment, setSelectedAssignment] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    setStoredData(STORAGE_KEYS.ASSIGNMENTS, assignments);
-  }, [assignments]);
-
   const handleAssignmentSubmit = (asgId, text, fileName) => {
-    setAssignments((prev) =>
-      prev.map((a) =>
-        a.id === asgId
-          ? {
-              ...a,
-              status: 'Submitted',
-              submittedAt: new Date().toISOString(),
-              submissionText: text,
-              fileName: fileName || 'assignment_submission.zip'
-            }
-          : a
-      )
-    );
+    submitAssignment(asgId, text, fileName);
   };
 
   const filteredAssignments = assignments.filter((a) => {
