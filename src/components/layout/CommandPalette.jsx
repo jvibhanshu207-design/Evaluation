@@ -47,12 +47,14 @@ export default function CommandPalette({ isOpen, onClose }) {
           { id: 't-quiz', type: 'page', title: 'Quizzes & Scores', subtitle: 'Create quizzes & view results', icon: HelpCircle, link: '/teacher/quizzes' },
           { id: 't-stu', type: 'page', title: 'Enrolled Students', subtitle: 'Evaluate student performance', icon: Users, link: '/teacher/students' },
           { id: 't-att', type: 'page', title: 'Attendance & QR Generator', subtitle: 'Live QR sessions & roll call', icon: QrCode, link: '/teacher/attendance' },
-          { id: 't-ann', type: 'page', title: 'Announcements', subtitle: 'Publish notices', icon: Bell, link: '/teacher/announcements' }
+          { id: 't-ann', type: 'page', title: 'Announcements', subtitle: 'Publish notices', icon: Bell, link: '/teacher/announcements' },
+          { id: 't-api', type: 'page', title: 'Developer & REST API Hub', subtitle: 'GitHub profile viewer, OpenLibrary API & config', icon: Compass, link: '/developer-hub' }
         ]
       : [
           { id: 'p-dash', type: 'page', title: 'Dashboard', subtitle: 'Overview & continue learning', icon: Compass, link: '/dashboard' },
           { id: 'p-att', type: 'page', title: 'Attendance & QR Check-In', subtitle: 'Scan or enter attendance QR code', icon: QrCode, link: '/attendance' },
           { id: 'p-cert', type: 'page', title: 'Certificates', subtitle: 'Downloadable verified credentials', icon: Award, link: '/certificates' },
+          { id: 'p-api', type: 'page', title: 'Developer & REST API Hub', subtitle: 'GitHub profile viewer, OpenLibrary API & config', icon: Compass, link: '/developer-hub' },
           { id: 'p-smart', type: 'page', title: 'Smart Learning Hub', subtitle: 'Personalized path, 3D flashcards & adaptive quiz', icon: BookOpen, link: '/smart-learning' },
           { id: 'p-focus', type: 'page', title: 'Focus Room (Pomodoro)', subtitle: 'Distraction-free study sanctuary & goals', icon: Calendar, link: '/focus-room' },
           { id: 'p-courses', type: 'page', title: 'Courses Marketplace', subtitle: 'Browse all subjects', icon: BookOpen, link: '/courses' },

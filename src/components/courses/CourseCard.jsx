@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Star, Users, Clock, ArrowRight, ShoppingBag } from 'lucide-react';
 import { useCourses } from '../../context/CourseContext';
@@ -7,7 +7,7 @@ import ProgressBar from '../common/ProgressBar';
 import { useLanguage, useDynamicText } from '../../context/LanguageContext';
 import './CourseCard.css';
 
-export default function CourseCard({ course }) {
+function CourseCard({ course }) {
   const { isEnrolled, getCourseStats, enrollCourse } = useCourses();
   const { isInCart, addToCart, openCart } = useCart();
   const navigate = useNavigate();
@@ -235,3 +235,5 @@ export default function CourseCard({ course }) {
     </div>
   );
 }
+
+export default memo(CourseCard);

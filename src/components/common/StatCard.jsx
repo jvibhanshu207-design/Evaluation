@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { memo } from 'react';
 import './StatCard.css';
 
-export default function StatCard({
+function StatCard({
   title,
   value,
   subtext,
@@ -144,3 +144,5 @@ export default function StatCard({
     </div>
   );
 }
+
+export default memo(StatCard);

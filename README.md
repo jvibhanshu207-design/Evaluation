@@ -47,6 +47,14 @@ One-click **"Instant Demo Login"** buttons are also available on `/` and `/login
 ### 3. Pure-JS QR Code Engine (`src/utils/qrCode.js`)
 - Generates spec-compliant ISO/IEC 18004 QR matrices (Versions 1–10, Level M, Reed-Solomon error correction) with **zero external dependencies**, rendered to crisp SVG and downloadable high-res PNGs.
 
+### 4. REST APIs, Performance, Testing & Deployment Readiness
+- **Third-Party REST API Hub (`/developer-hub`):** GitHub Profile & Repository Viewer + OpenLibrary Book Search powered by `fetchWithRetry` (`src/services/apiClient.js`) with timeout, exponential backoff retry, loading states, error recovery, debounced search (`src/hooks/useDebounce.js`), sort, filter, and pagination/load-more.
+- **Course Catalog Patterns (`/courses`):** Debounced search, category filters, multi-criteria sort, and toggleable **Pagination** vs **Infinite Scroll** (`IntersectionObserver`).
+- **Validated Registration (`/signup`):** Real-time field validation, password strength meter, confirm password check, and global toast notifications (`ToastContext.jsx`).
+- **Performance & Resilience:** Route-level `React.lazy()` + `Suspense` code splitting, `React.memo` on `StatCard` and `CourseCard`, `manualChunks` in `vite.config.js`, and a global `ErrorBoundary`.
+- **Automated Test Suite (`npm test`):** Jest + React Testing Library unit, integration, and UI tests in `src/tests/unit.test.js` and `src/tests/dashboardSet.test.jsx`.
+- **Production Deployment:** Configured via `src/config/env.js` (`import.meta.env`), `.env.example`, `vercel.json`, and `netlify.toml`.
+
 ---
 
 ## Setup & Running Locally
@@ -58,7 +66,10 @@ npm install
 # 2. Start Vite development server
 npm run dev
 
-# 3. Run linter and production build
+# 3. Run Jest + React Testing Library test suite
+npm test
+
+# 4. Run linter and production build
 npm run lint
 npm run build
 ```

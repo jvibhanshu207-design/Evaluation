@@ -7,6 +7,7 @@ import { useFocus } from '../../context/FocusContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useCourses } from '../../context/CourseContext';
 import { useCart } from '../../context/CartContext';
+import { useDebounce } from '../../hooks/useDebounce';
 import Logo from '../common/Logo';
 import LanguageSelector from '../common/LanguageSelector';
 import NotificationDropdown from '../notifications/NotificationDropdown';
@@ -53,8 +54,9 @@ export default function Navbar({ onOpenCommandPalette, onToggleMobileSidebar, on
   const searchInputRef = useRef(null);
   const mobileSearchInputRef = useRef(null);
 
-  // Trimmed search query
-  const trimmedQuery = searchQuery.trim().toLowerCase();
+  // Debounced & trimmed search query
+  const debouncedQuery = useDebounce(searchQuery, 180);
+  const trimmedQuery = debouncedQuery.trim().toLowerCase();
 
   // Dynamic search across title, description, category, instructor
   const searchResults = useMemo(() => {
