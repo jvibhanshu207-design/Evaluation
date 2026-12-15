@@ -490,7 +490,6 @@ export default function LoginPage({ lockedRole = null, onReplayIntro }) {
       {/* Subtle Footer */}
       <footer className="portal-footer-bar">
         <span>© {CURRENT_YEAR} LearnSphere EdTech LMS • Final-Year Capstone Project</span>
-        <span>Frontend Demo Mode (LocalStorage Persistence • Not Production Auth)</span>
       </footer>
     </div>
   );
