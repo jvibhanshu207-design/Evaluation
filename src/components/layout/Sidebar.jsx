@@ -132,7 +132,7 @@ export default function Sidebar({ isCollapsed, onToggleCollapse, isMobileOpen, o
         className={`glass-panel sidebar-container ${isMobileOpen ? 'mobile-open' : ''}`}
         style={{ width: isCollapsed ? '78px' : '260px' }}
       >
-        <div>
+        <div className="sidebar-top">
           <div className={`sidebar-header ${isCollapsed ? 'collapsed' : 'expanded'}`}>
             <Logo size="sm" to={homeRoute} showText={!isCollapsed} />
 
