@@ -94,8 +94,8 @@ export function PaymentProvider({ children }) {
       setIsProcessing(true);
       sound.playClick();
 
-      // Simulate network / bank gateway authorization delay (1500ms)
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      // Simulate network / bank gateway authorization delay (2600ms)
+      await new Promise((resolve) => setTimeout(resolve, 2600));
 
       const txnId = generateTxnId();
       const isSuccess = simulateOutcome !== 'failure';

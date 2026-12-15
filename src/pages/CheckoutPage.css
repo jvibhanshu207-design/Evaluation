@@ -600,3 +600,86 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* ---------- Payment method tabs + UPI pane ---------- */
+
+.methods-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+
+.method-tab-btn {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px; padding: 16px 12px; min-height: 92px;
+  border-radius: 14px; cursor: pointer; text-align: center;
+  font-size: 0.86rem; font-weight: 600; line-height: 1.3;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.method-tab-btn svg { flex-shrink: 0; opacity: 0.75; transition: opacity 0.2s ease, transform 0.2s ease; }
+
+.method-tab-btn:hover {
+  color: var(--text-primary);
+  border-color: rgba(139, 92, 246, 0.45);
+  background: rgba(139, 92, 246, 0.07);
+  transform: translateY(-2px);
+}
+.method-tab-btn:hover svg { opacity: 1; }
+
+.method-tab-btn.active {
+  color: var(--text-primary);
+  background: rgba(139, 92, 246, 0.14);
+  border-color: rgba(139, 92, 246, 0.65);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.3), 0 8px 22px rgba(139, 92, 246, 0.18);
+}
+.method-tab-btn.active svg { opacity: 1; color: var(--cyan-accent, #22D3EE); transform: scale(1.06); }
+
+.method-details-pane {
+  padding: 20px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  margin-bottom: 20px;
+}
+
+.checkout-form-label {
+  display: block; margin-bottom: 8px;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.upi-content-layout { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
+.upi-qr-box { display: flex; align-items: center; justify-content: center; }
+
+.upi-dummy-qr {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 16px 16px 13px; border-radius: 16px;
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px dashed rgba(34, 211, 238, 0.35);
+}
+
+.upi-qr-caption { max-width: 150px; text-align: center; font-size: 0.72rem; line-height: 1.4; color: var(--text-secondary); }
+.upi-inputs-col { display: flex; flex-direction: column; min-width: 0; }
+.upi-quick-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.quick-pill {
+  padding: 6px 13px; border-radius: 9999px;
+  font-size: 0.76rem; font-weight: 600; font-family: var(--font-mono);
+  cursor: pointer; color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border);
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.quick-pill:hover { color: var(--cyan-accent, #22D3EE); border-color: rgba(34, 211, 238, 0.5); background: rgba(34, 211, 238, 0.1); }
+
+@media (max-width: 980px) {
+  .methods-tabs-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .method-tab-btn { min-height: 82px; font-size: 0.8rem; padding: 13px 10px; }
+  .upi-content-layout { grid-template-columns: 1fr; gap: 18px; }
+  .upi-qr-caption { max-width: none; }
+}
