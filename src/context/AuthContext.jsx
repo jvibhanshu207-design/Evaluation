@@ -73,7 +73,7 @@ export function AuthProvider({ children }) {
     if (!target) {
       if (role === 'admin') target = DEFAULT_ADMIN;
       else if (role === 'teacher') target = DEFAULT_TEACHER;
-      else target = DEFAULT_USER;
+      else target = DEFAULT_USER;  
     }
     persistUser(target);
     return { success: true, user: target };
