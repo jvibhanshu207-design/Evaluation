@@ -10,7 +10,7 @@ export function LanguageProvider({ children }) {
   const [language, setLanguageState] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem(STORAGE_KEY_LANGUAGE);
-      const isSupported = SUPPORTED_LANGUAGES.some((lang) => lang.code === saved);
+      const isSupported = SUPPORTED_LANGUAGES.some((lang) => lang.code === saved);   
       return isSupported ? saved : 'en';
     }
     return 'en';
