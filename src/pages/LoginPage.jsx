@@ -468,18 +468,7 @@ export default function LoginPage({ lockedRole = null, onReplayIntro }) {
             </button>
           </div>
 
-          {/* Demo Credentials Reference Box */}
-          <div className="portal-demo-box">
-            <div style={{ fontWeight: 700, color: 'var(--text-primary)', marginBottom: '6px', display: 'flex', justifyContent: 'space-between' }}>
-              <span>Viva Demo Credentials</span>
-              <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Mock Local Auth</span>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: '0.74rem' }}>
-              <div>Student: {DEMO_ACCOUNTS.student.email} / {DEMO_ACCOUNTS.student.password}</div>
-              <div>Teacher: {DEMO_ACCOUNTS.teacher.email} / {DEMO_ACCOUNTS.teacher.password}</div>
-              <div>Admin: {DEMO_ACCOUNTS.admin.email} / {DEMO_ACCOUNTS.admin.password}</div>
-            </div>
-          </div>
+          
 
           {/* Independent Portal Links & Signup */}
           <div style={{ marginTop: '18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
@@ -501,7 +490,6 @@ export default function LoginPage({ lockedRole = null, onReplayIntro }) {
       {/* Subtle Footer */}
       <footer className="portal-footer-bar">
         <span>© {CURRENT_YEAR} LearnSphere EdTech LMS • Final-Year Capstone Project</span>
-        <span>Frontend Demo Mode (LocalStorage Persistence • Not Production Auth)</span>
       </footer>
     </div>
   );

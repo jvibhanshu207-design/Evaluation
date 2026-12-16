@@ -5,7 +5,7 @@ import { Bell, CheckCheck, BookOpen, HelpCircle, Award, Trash2 } from 'lucide-re
 import './NotificationDropdown.css';
 
 export default function NotificationDropdown({ isOpen, onClose }) {
-  const { notifications, markAsRead, markAllAsRead, clearAll } = useNotifications();
+  const { notifications, markAsRead, markAllAsRead, clearAll } = useNotifications();   
   const dropdownRef = useRef(null);
 
   useEffect(() => {

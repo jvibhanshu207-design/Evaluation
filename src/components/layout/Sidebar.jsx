@@ -34,8 +34,7 @@ import {
   UserCheck,
   BarChart3,
   ShieldCheck,
-  ArrowLeftRight,
-  GitBranch
+  ArrowLeftRight
 } from 'lucide-react';
 import { resetDemoData } from '../../utils/storage';
 import './Sidebar.css';
@@ -82,7 +81,6 @@ export default function Sidebar({ isCollapsed, onToggleCollapse, isMobileOpen, o
     { to: '/planner', label: t('studyPlanner', 'Study Planner'), icon: CalendarCheck },
     { to: '/achievements', label: t('achievements', 'Achievements'), icon: Award },
     { to: '/saved', label: t('savedLessons', 'Saved Lessons'), icon: Bookmark },
-    { to: '/developer-hub', label: 'API & GitHub Hub', icon: GitBranch, badge: 'REST' },
     { to: '/profile', label: t('profile', 'Profile'), icon: User }
   ];
 
@@ -94,7 +92,6 @@ export default function Sidebar({ isCollapsed, onToggleCollapse, isMobileOpen, o
     { to: '/teacher/students', label: 'Enrolled Students', icon: Users },
     { to: '/teacher/attendance', label: 'Attendance & QR', icon: QrCode, badge: 'Live' },
     { to: '/teacher/announcements', label: 'Announcements', icon: Bell },
-    { to: '/developer-hub', label: 'API & GitHub Hub', icon: GitBranch },
     { to: '/teacher/profile', label: 'Teacher Profile', icon: User }
   ];
 
@@ -135,7 +132,7 @@ export default function Sidebar({ isCollapsed, onToggleCollapse, isMobileOpen, o
         className={`glass-panel sidebar-container ${isMobileOpen ? 'mobile-open' : ''}`}
         style={{ width: isCollapsed ? '78px' : '260px' }}
       >
-        <div>
+        <div className="sidebar-top">
           <div className={`sidebar-header ${isCollapsed ? 'collapsed' : 'expanded'}`}>
             <Logo size="sm" to={homeRoute} showText={!isCollapsed} />
 
