@@ -728,3 +728,20 @@
     height: 32px;
   }
 }
+
+
+/* Was used in the markup but never defined, so it did nothing. */
+@media (max-width: 860px) {
+  .hide-on-mobile { display: none; }
+}
+
+@media (max-width: 640px) {
+  /* Language is still changeable from Settings. */
+  .language-selector-wrapper { display: none; }
+}
+
+@media (max-width: 480px) {
+  /* Keep the orb, drop the wordmark: the brand still reads. */
+  .learnsphere-logo-text { display: none; }
+  .navbar-right { gap: 5px; }
+}
