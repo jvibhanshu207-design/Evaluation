@@ -23,6 +23,7 @@ import {
 import confetti from 'canvas-confetti';
 import { useCourses } from '../context/CourseContext';
 import { usePayment } from '../context/PaymentContext';
+import PaymentFlyCoin from '../components/payment/PaymentFlyCoin';
 import { useLanguage } from '../context/LanguageContext';
 import { useCart } from '../context/CartContext';
 import { sound } from '../utils/sound';
@@ -796,6 +797,15 @@ export default function CheckoutPage() {
             </div>
           </div>
         </div>
+      )}
+            {/* Paying-securely overlay with the flying coin */}
+      {isProcessing && (
+        <PaymentFlyCoin
+          amount={finalPayable}
+          currency="$"
+          payeeName="LearnSphere EdTech"
+          gatewayLabel="Razorpay Secure"
+        />
       )}
     </div>
   );
